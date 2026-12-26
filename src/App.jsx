@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
+import emailjs from "@emailjs/browser";
 import {
   Menu,
   X,
@@ -223,30 +224,68 @@ const Hero = () => (
   </div>
 );
 
+// function ContactForm() {
+//   const send = (e) => {
+//     e.preventDefault();
+//     const f = new FormData(e.currentTarget);
+//     const body = `${f.get("message")}\n\nFrom: ${f.get("name")} (${f.get("email")})`;
+//     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent("Portfolio enquiry")}&body=${encodeURIComponent(body)}`;
+//   };
+//   return (
+//     <form onSubmit={send} className="glass space-y-4 rounded-3xl p-6">
+//       <label className="block">
+//         Your name
+//         <input name="name" required className="field mt-1" />
+//       </label>
+//       <label className="block">
+//         Your email
+//         <input name="email" type="email" required className="field mt-1" />
+//       </label>
+//       <label className="block">
+//         Message
+//         <textarea name="message" rows="4" required className="field mt-1" />
+//       </label>
+//       <button className={`${grad} w-full rounded-full py-3 font-bold text-ink`}>
+//         Open email draft
+//       </button>
+//     </form>
+//   );
+// }
 function ContactForm() {
-  const send = (e) => {
+  const [status, setStatus] = useState("idle");
+
+  const send = async e => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const body = `${f.get("message")}\n\nFrom: ${f.get("name")} (${f.get("email")})`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent("Portfolio enquiry")}&body=${encodeURIComponent(body)}`;
+    const form = e.currentTarget;
+    const {
+      VITE_EMAILJS_SERVICE_ID: service,
+      VITE_EMAILJS_TEMPLATE_ID: template,
+      VITE_EMAILJS_PUBLIC_KEY: publicKey,
+    } = import.meta.env;
+
+    setStatus("sending");
+    try {
+      await emailjs.sendForm(service, template, form, { publicKey });
+      form.reset();
+      setStatus("sent");
+    } catch (error) {
+      console.error("EmailJS error:", error);
+      setStatus("error");
+    }
   };
+
   return (
     <form onSubmit={send} className="glass space-y-4 rounded-3xl p-6">
-      <label className="block">
-        Your name
-        <input name="name" required className="field mt-1" />
-      </label>
-      <label className="block">
-        Your email
-        <input name="email" type="email" required className="field mt-1" />
-      </label>
-      <label className="block">
-        Message
-        <textarea name="message" rows="4" required className="field mt-1" />
-      </label>
-      <button className={`${grad} w-full rounded-full py-3 font-bold text-ink`}>
-        Open email draft
+      <label className="block">Your name<input name="name" required className="field mt-1" /></label>
+      <label className="block">Your email<input name="email" type="email" required className="field mt-1" /></label>
+      <label className="block">Message<textarea name="message" rows="4" required className="field mt-1" /></label>
+      <button disabled={status === "sending"} className={`${grad} w-full rounded-full py-3 font-bold text-ink disabled:opacity-60`}>
+        {status === "sending" ? "Sending message" : "Send message"}
       </button>
+      <p role="status" className="text-center text-white">
+        {status === "sent" && "Message sent. Thank you!"}
+        {status === "error" && `Your message wasn't sent. Please try again or email ${profile.email}.`}
+      </p>
     </form>
   );
 }
@@ -366,7 +405,7 @@ export default function App() {
             })}
           </ul>
         </Section>
-        <Section id="contact" title="Let's talk">
+        <Section id="contact" title="Get In Touch">
           <div className="grid gap-10 md:grid-cols-2">
             <div className="space-y-5">
               <p className="text-lg">
