@@ -1,3 +1,34 @@
+<<<<<<< HEAD
 node_modules
 dist
 .env
+=======
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local env files
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.local
+.vscode/
+.idea/
+>>>>>>> 50a5f1335b7837f2439c7a8aab07f37b3cad011f
