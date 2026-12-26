@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; }
+body { @apply bg-ink font-body text-mist antialiased; }
+h1,h2,h3 { @apply font-display text-white; }
+section { scroll-margin-top: 5rem; }
+:focus-visible { @apply outline outline-2 outline-offset-4 outline-blue; }
+.glass { @apply border border-white/10 bg-white/5 backdrop-blur-md; }
+.field { @apply w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
