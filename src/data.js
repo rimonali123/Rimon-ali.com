@@ -147,7 +147,7 @@ export const projects = [
     title: "Web Development Projects",
     text: "Developed responsive and user-friendly web applications using HTML, CSS, Tailwind CSS, JavaScript, React, Node.js, Express.js, and MongoDB. Worked on front-end interfaces, backend functionality, API integration, authentication, and modern web application features.",
   },
-]; // add image: "/name.jpg" or url: "https://..." to any project
+]; // add image: "/name.jpg" or url: "https://..." to any project.
 export const services = [
   "Digital Marketing",
   "Lead Generation",
