@@ -254,7 +254,7 @@ const Hero = () => (
 function ContactForm() {
   const [status, setStatus] = useState("idle");
 
-  const send = async e => {
+  const send = async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
     const {
@@ -276,15 +276,28 @@ function ContactForm() {
 
   return (
     <form onSubmit={send} className="glass space-y-4 rounded-3xl p-6">
-      <label className="block">Your name<input name="name" required className="field mt-1" /></label>
-      <label className="block">Your email<input name="email" type="email" required className="field mt-1" /></label>
-      <label className="block">Message<textarea name="message" rows="4" required className="field mt-1" /></label>
-      <button disabled={status === "sending"} className={`${grad} w-full rounded-full py-3 font-bold text-ink disabled:opacity-60`}>
+      <label className="block">
+        Your name
+        <input name="name" required className="field mt-1" />
+      </label>
+      <label className="block">
+        Your email
+        <input name="email" type="email" required className="field mt-1" />
+      </label>
+      <label className="block">
+        Message
+        <textarea name="message" rows="4" required className="field mt-1" />
+      </label>
+      <button
+        disabled={status === "sending"}
+        className={`${grad} w-full rounded-full py-3 font-bold text-ink disabled:opacity-60`}
+      >
         {status === "sending" ? "Sending message" : "Send message"}
       </button>
       <p role="status" className="text-center text-white">
         {status === "sent" && "Message sent. Thank you!"}
-        {status === "error" && `Your message wasn't sent. Please try again or email ${profile.email}.`}
+        {status === "error" &&
+          `Your message wasn't sent. Please try again or email ${profile.email}.`}
       </p>
     </form>
   );
@@ -369,11 +382,11 @@ export default function App() {
                     src={p.image}
                     alt={p.title}
                     loading="lazy"
-                    className="h-48 w-full object-cover"
+                    className="h-60 w-full object-cover"
                   />
                 ) : (
                   <div className="grid h-48 place-items-center bg-gradient-to-br from-blue/30 to-violet/30 text-sm text-white">
-                    Project image
+                    Project image hello
                   </div>
                 )}
                 <div className="p-6">

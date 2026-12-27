@@ -122,25 +122,30 @@ export const education = [
   ["Secondary School Certificate", "Banglagar High School", "Completed 2020"],
 ];
 export const projects = [
-  {
+  { 
+    image: "https://i.ibb.co.com/jvH13ZWQ/R-A-creative-it-zone.jpg",
     title: "R.A Creative IT Zone",
     text: "Founded and managed a digital services initiative focused on digital marketing, telemarketing, lead generation, online business promotion, and IT solutions. Responsible for business development, client communication, marketing strategies, and team coordination.",
   },
-  {
+  { 
+    image: "https://i.ibb.co.com/QvWqqXx2/Cha-Rimon-Outfits-over.png",
     title: "Rimon Outfits",
     text: "Founded and managed a clothing retail and online fashion brand offering trendy and affordable apparel. Responsible for product sourcing, pricing, branding, online store management, digital marketing, social media promotion, customer communication, and sales operations.",
   },
-  {
+  { 
+    image: "https://i.ibb.co.com/Z3Fp31W/1-VNo-ETQG1a-Bwujmj9q-MBb-LQ.png",
     title: "E-commerce Website Projects",
-    text: "[Describe the stores you worked on]",
+    text: "Worked on multiple e-commerce projects, focusing on online store management, product listing, product presentation, inventory coordination, customer engagement, and online sales optimization. Experienced in managing product catalogs and improving the overall online shopping experience.",
   },
-  {
+  { 
+    image: "https://i.ibb.co.com/ds7RFg5D/2a8ce870-9104-4061-9495-4a9f160bcd52.png",
     title: "Digital Marketing Campaigns",
-    text: "[Describe the goal, channels and your part]",
+    text: "Planned and managed digital marketing campaigns across Facebook, Instagram, Pinterest, and other online platforms. Focused on audience targeting, lead generation, social media promotion, customer engagement, and driving online sales through effective marketing strategies.",
   },
-  {
+  { 
+    image: "https://i.ibb.co.com/7JPjV2VX/a-finger-touches-a-digital-screen-displaying-a-web-development-interface-with-icons-representing-cod.jpg",
     title: "Web Development Projects",
-    text: "[Describe what you built and the tools used]",
+    text: "Developed responsive and user-friendly web applications using HTML, CSS, Tailwind CSS, JavaScript, React, Node.js, Express.js, and MongoDB. Worked on front-end interfaces, backend functionality, API integration, authentication, and modern web application features.",
   },
 ]; // add image: "/name.jpg" or url: "https://..." to any project
 export const services = [
